@@ -31,9 +31,11 @@
     </nav>
 
   <main>
-    {% for message in app.flashes('success') %}
-        <div class="flash flash-success">{{ message }}</div>
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="flash flash-{{ type }}">{{ message }}</div>
     {% endfor %}
+{% endfor %}
     {% block body %}{% endblock %}
 </main>
 
