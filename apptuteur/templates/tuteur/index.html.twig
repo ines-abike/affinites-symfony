@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tuteurs – {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>Liste des tuteurs</h1>
+
+    {% set colonnes = ['Nom', 'Prénom', 'Entreprise', 'Email', 'Téléphone', 'Nb étudiants', 'Actions'] %}
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    {% for colonne in colonnes %}
+                        <th>{{ colonne|upper }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for tuteur in tuteurs %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ tuteur.nom }}</td>
+                        <td>{{ tuteur.prenom }}</td>
+                        <td>{{ tuteur.entreprise }}</td>
+                        <td>{{ tuteur.email }}</td>
+                        <td>{{ tuteur.telephone|default('—') }}</td>
+                        <td>{{ tuteur.etudiants|length }}</td>
+                        <td><a href="{{ path('tuteur_show', {id: tuteur.id}) }}">Voir</a></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="8">Aucun tuteur</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p>{{ tuteurs|length }} tuteur(s)</p>
+{% endblock %}

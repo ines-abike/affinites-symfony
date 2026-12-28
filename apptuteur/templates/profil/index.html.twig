@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Profils</h1>
+    <a href="{{ path('profil_nouveau') }}">Nouveau profil</a>
+
+    <form method="get" action="{{ path('profil_index') }}">
+        <label>Ville <input name="ville" value="{{ ville }}"></label>
+        <label>Pseudo <input name="pseudo" value="{{ pseudo }}"></label>
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {% for profil in profils %}
+        {% include 'profil/_carte.html.twig' %}
+    {% else %}
+        <p>Aucun profil</p>
+    {% endfor %}
+{% endblock %}

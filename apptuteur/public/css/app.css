@@ -1,0 +1,306 @@
+/* public/css/app.css  –  TP4 Twig (App Tuteur)
+   Thème clair, thème sombre automatique. */
+
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --text: #1c2230;
+  --muted: #5a6478;
+  --border: #d3d9e4;
+  --accent: #2f5bea;
+  --accent-hover: #2447c4;
+  --on-accent: #ffffff;
+  --nav-bg: #1c2540;
+  --nav-text: #e8ebf5;
+  --row-alt: #f6f8fc;
+  --row-hover: #e8eefc;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --success: #166534;
+  --success-bg: #ecfdf3;
+  --info: #1d4ed8;
+  --info-bg: #e8effe;
+  --warning: #92400e;
+  --warning-bg: #fef6e4;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #13161d;
+    --surface: #1c212c;
+    --text: #e8ebf2;
+    --muted: #a3acbf;
+    --border: #353c4d;
+    --accent: #8aa8ff;
+    --accent-hover: #adc2ff;
+    --on-accent: #0f1320;
+    --nav-bg: #0d1018;
+    --row-alt: #212736;
+    --row-hover: #2a3247;
+    --danger: #ff9a90;
+    --danger-bg: #3b2020;
+    --success: #86efac;
+    --success-bg: #14301f;
+    --info: #a5c0ff;
+    --info-bg: #1e2a4d;
+    --warning: #fcd34d;
+    --warning-bg: #3a2c10;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--nav-bg);
+}
+
+.navbar .brand {
+  color: var(--nav-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar li a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  color: var(--nav-text);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.navbar li a:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Lien de la page courante (partie 7, question 3) : class="actif" */
+.navbar li a.actif {
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+/* ---------- Structure ---------- */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+footer {
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.2; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.2rem; }
+
+/* ---------- Tableaux (liste, récapitulatif) ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+th, td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  border-bottom-width: 2px;
+}
+
+thead th a { color: inherit; text-decoration: none; }
+thead th a:hover { text-decoration: underline; }
+
+tbody tr:nth-child(even) { background: var(--row-alt); }
+tbody tr:hover { background: var(--row-hover); }
+
+.table-wrap { overflow-x: auto; }
+
+/* ---------- Cartes (tuteurs, sujets) ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card h2, .card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.card p { margin: 0.25rem 0; }
+.card .muted, .muted { color: var(--muted); }
+
+/* ---------- Badges (macro badge) ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 999px;
+}
+
+.badge-info    { color: var(--info);    background: var(--info-bg); }
+.badge-success { color: var(--success); background: var(--success-bg); }
+.badge-warning { color: var(--warning); background: var(--warning-bg); }
+
+/* ---------- Boutons et liens-boutons ---------- */
+
+.btn, button {
+  display: inline-block;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-accent);
+  text-decoration: none;
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover, button:hover { background: var(--accent-hover); }
+
+/* ---------- Messages flash et erreurs ---------- */
+
+.flash, .erreurs {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-left-width: 6px;
+  border-radius: 6px;
+}
+
+.flash-success { color: var(--success); background: var(--success-bg); }
+.flash-error, .erreurs { color: var(--danger); background: var(--danger-bg); }
+
+.erreurs strong { display: block; margin-bottom: 0.25rem; }
+.erreurs ul { margin: 0; padding-left: 1.2rem; }
+
+.vide {
+  padding: 1rem;
+  color: var(--muted);
+  background: var(--row-alt);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+/* ---------- Formulaires ---------- */
+
+form { display: grid; gap: 1rem; }
+
+.filtre {                      /* petit formulaire de filtre en ligne */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+input[type="text"], input[type="email"], input[type="number"],
+input[type="date"], select, textarea {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+legend { padding: 0 0.4rem; font-weight: 600; }
+
+.radios { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.radio  { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+  font-weight: 400;
+}
+
+input[type="checkbox"], input[type="radio"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+}
+
+form button { justify-self: start; }
+
+@media (max-width: 480px) {
+  main { padding: 1rem; }
+  .navbar { padding: 0.75rem 1rem; }
+}

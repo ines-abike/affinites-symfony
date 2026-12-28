@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>{{ tuteur.prenom }} {{ tuteur.nom }}</h1>
+    <p>{{ tuteur.entreprise }} · {{ tuteur.email }}</p>
+
+    <h2>Étudiants encadrés</h2>
+    <ul>
+        {% for e in tuteur.etudiants %}
+            <li>{{ e.prenom }} {{ e.nom }} : <em>{{ e.sujet }}</em></li>
+        {% else %}
+            <li>Aucun étudiant pour ce tuteur</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('tuteur_index') }}">← Retour à la liste</a>
+{% endblock %}

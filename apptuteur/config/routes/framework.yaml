@@ -1,0 +1,14 @@
+when@dev:
+    _errors:
+        resource: "@FrameworkBundle/Resources/config/routing/errors.xml"
+        prefix: /_error
+
+calcul:
+    path: /calcul/{number}
+    controller: App\Controller\CalculController::indexter
+    defaults:
+        number: "18"
+    requirements:
+        number: "18|19|[2-9][0-9]|100"
+    methods: [GET]
+
