@@ -26,12 +26,16 @@ class ProfilController extends AbstractController
     }
 
     #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
-    public function show(int $id, ProfilRepository $repo): Response
+    public function show(int $id, Request $request, ProfilRepository $repo): Response
     {
         $profil = $repo->find($id) ?? throw $this->createNotFoundException('Profil introuvable');
 
-        return $this->render('profil/show.html.twig', ['profil' => $profil]);
+        return $this->render('profil/show.html.twig', [
+            'profil' => $profil,
+            'moi' => $this->profilCourant($request, $repo),
+        ]);
     }
+
 
     #[Route('/profils/nouveau', name: 'profil_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
@@ -44,7 +48,7 @@ class ProfilController extends AbstractController
     {
         $profil = $repo->find($id) ?? throw $this->createNotFoundException('Profil introuvable');
 
-        return $this->formulaire($profil, 'Modifier le profil', 'profil_modifier', ['id' => $id], 'profil_modifier_'.$id, $request, $repo, $em);
+        return $this->formulaire($profil, 'Modifier le profil', 'profil_modifier', ['id' => $id], 'profil_modifier_' . $id, $request, $repo, $em);
     }
 
     // Logique commune à la création et à la modification
