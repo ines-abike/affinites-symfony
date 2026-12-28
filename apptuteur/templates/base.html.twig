@@ -17,6 +17,17 @@
             <li><a href="#">Étudiants</a></li>
             <li><a href="#">Sujets</a></li>
         </ul>
+        <div>
+            {% if app.session.get('profil_pseudo') %}
+            Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong>
+            <form method="post" action="{{ path('demo_deconnexion') }}" style="display:inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('demo_deconnexion') }}">
+                <button type="submit">Changer de profil</button>
+            </form>
+            {% else %}
+            <a href="{{ path('demo_connexion') }}">Choisir un profil</a>
+            {% endif %}
+        </div>
     </nav>
 
   <main>

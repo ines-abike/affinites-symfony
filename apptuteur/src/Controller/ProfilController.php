@@ -104,4 +104,13 @@ class ProfilController extends AbstractController
 
         return $this->render('profil/formulaire.html.twig', compact('titre', 'action', 'parametres', 'token_id', 'valeurs', 'erreurs'));
     }
+
+    private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
+    {
+        $id = $request->getSession()->get('profil_id');
+        $profil = $id ? $repo->find($id) : null;
+
+        return ($profil && $profil->isActif()) ? $profil : null;
+    }
 }
+
