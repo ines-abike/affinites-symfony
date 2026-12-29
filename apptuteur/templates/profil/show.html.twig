@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-   {% include 'profil/_carte.html.twig' %}.
+   {% include 'profil/_carte.html.twig' %}
     <p>{{ profil.description }}</p>
     <p>Inscription le {{ profil.dateInscription|date('d/m/Y') }}</p>
     <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
