@@ -61,6 +61,42 @@ class CoeurController extends AbstractController
         return $this->redirectToRoute('profil_show', ['id' => $id]);
     }
 
+    #[Route('/mes-coeurs', name: 'coeur_mes_coeurs', methods: ['GET'])]
+    public function mesCoeurs(Request $request, ProfilRepository $profils, CoeurRepository $coeurs): Response
+    {
+        $moi = $this->profilCourant($request, $profils);
+        if (!$moi) {
+            return $this->redirectToRoute('demo_connexion');
+        }
+
+        return $this->render('coeur/mes_coeurs.html.twig', [
+            'matchs' => $coeurs->findMatchs($moi),
+            'envoyes' => $coeurs->findBy(['emetteur' => $moi], ['dateEnvoi' => 'DESC']),
+            'recus' => $coeurs->findBy(['destinataire' => $moi], ['dateEnvoi' => 'DESC']),
+        ]);
+    }
+
+    #[Route('/coeurs/{id<\d+>}/retirer', name: 'coeur_retirer', methods: ['POST'])]
+    public function retirer(int $id, Request $request, ProfilRepository $profils, CoeurRepository $coeurs, EntityManagerInterface $em): Response
+    {
+        if (!$this->isCsrfTokenValid('coeur_retirer_' . $id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide');
+        }
+
+        $coeur = $coeurs->find($id) ?? throw $this->createNotFoundException('Cœur introuvable');
+        $moi = $this->profilCourant($request, $profils);
+
+        if (!$moi || $coeur->getEmetteur()->getId() !== $moi->getId()) {
+            throw $this->createAccessDeniedException('Ce cœur n\'est pas le vôtre');
+        }
+
+        $em->remove($coeur);
+        $em->flush();
+        $this->addFlash('success', 'Cœur retiré.');
+
+        return $this->redirectToRoute('coeur_mes_coeurs');
+    }
+
     private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
     {
         $id = $request->getSession()->get('profil_id');
