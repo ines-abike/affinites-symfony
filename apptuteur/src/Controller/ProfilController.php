@@ -25,8 +25,9 @@ class ProfilController extends AbstractController
     }
 
     #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
-    public function show(Request $request, ProfilRepository $repo, ProfilRepository $profil, CoeurRepository $coeurs): Response
+    public function show(int $id, Request $request, ProfilRepository $repo, CoeurRepository $coeurs): Response
     {
+        $profil = $repo->find($id) ?? throw $this->createNotFoundException('Profil introuvable');
         $moi = $this->profilCourant($request, $repo);
         $envoye = $moi && $coeurs->findOneBy(['emetteur' => $moi, 'destinataire' => $profil]);
         $recu = $moi && $coeurs->findOneBy(['emetteur' => $profil, 'destinataire' => $moi]);
