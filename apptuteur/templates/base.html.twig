@@ -3,47 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}App Tuteur{% endblock %}</title>
+    <title>{% block title %}Affinités{% endblock %}</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=DM+Serif+Display&display=swap">
     {% block stylesheets %}
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     {% endblock %}
 </head>
 <body>
     <nav class="navbar" aria-label="Navigation principale">
-        <a class="brand" href="#">App Tuteur</a>
+        <a class="brand" href="#">Affinités</a>
+        {# Nom de la route courante, pour mettre en évidence le lien actif #}
         {% set route = app.request.attributes.get('_route') %}
         <ul>
-        <li><a href="{{ path('tuteur_index') }}" class="{{ route == 'tuteur_index' ? 'actif' : '' }}">Tuteurs</a></li>
-        <li><a href="{{ path('profil_index') }}" class="{{ route == 'profil_index' ? 'actif' : '' }}">Profils</a></li>
-        {% if app.session.get('profil_id') %}
-        <li><a href="{{ path('coeur_mes_coeurs') }}" class="{{ route == 'coeur_mes_coeurs' ? 'actif' : '' }}">Mes cœurs</a></li>
-        {% endif %}
-        <li><a href="{{ path('profil_decouvrir') }}" class="{{ route == 'profil_decouvrir' ? 'actif' : '' }}">Découvrir</a></li>
-        <li><a href="{{ path('stats_index') }}" class="{{ route == 'stats_index' ? 'actif' : '' }}">Statistiques</a></li>
+             {# Liens du TP 4 (application des tuteurs), masqués : hors du site de rencontres
+            <li><a href="{{ path('tuteur_index') }}" class="{{ route == 'tuteur_index' ? 'actif' : '' }}">Tuteurs</a></li> #}
+            <li><a href="{{ path('profil_index') }}" class="{{ route == 'profil_index' ? 'actif' : '' }}">Profils</a></li>
+            {% if app.session.get('profil_id') %}
+                <li><a href="{{ path('coeur_mes_coeurs') }}" class="{{ route == 'coeur_mes_coeurs' ? 'actif' : '' }}">Mes cœurs</a></li>
+            {% endif %}
+            <li><a href="{{ path('profil_decouvrir') }}" class="{{ route == 'profil_decouvrir' ? 'actif' : '' }}">Découvrir</a></li>
+            <li><a href="{{ path('stats_index') }}" class="{{ route == 'stats_index' ? 'actif' : '' }}">Statistiques</a></li>
+           {# Liens du TP 4 (app des tuteurs)
             <li><a href="#">Étudiants</a></li>
             <li><a href="#">Sujets</a></li>
+            #}
         </ul>
-        <div>
+        <div class="compte">
             {% if app.session.get('profil_pseudo') %}
-            Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong>
-            <form method="post" action="{{ path('demo_deconnexion') }}" style="display:inline">
-                <input type="hidden" name="_token" value="{{ csrf_token('demo_deconnexion') }}">
-                <button type="submit">Changer de profil</button>
-            </form>
+                Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong>
+                <form method="post" action="{{ path('demo_deconnexion') }}" style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('demo_deconnexion') }}">
+                    <button type="submit" class="secondaire">Changer de profil</button>
+                </form>
             {% else %}
-            <a href="{{ path('demo_connexion') }}">Choisir un profil</a>
+                <a href="{{ path('demo_connexion') }}">Choisir un profil</a>
             {% endif %}
         </div>
     </nav>
 
-  <main>
-{% for type, messages in app.flashes %}
-    {% for message in messages %}
-        <div class="flash flash-{{ type }}">{{ message }}</div>
-    {% endfor %}
-{% endfor %}
-    {% block body %}{% endblock %}
-</main>
+    <main>
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="flash flash-{{ type }}">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
+        {% block body %}{% endblock %}
+    </main>
 
     {% block javascripts %}{% endblock %}
 </body>

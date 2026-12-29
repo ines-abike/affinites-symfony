@@ -1,24 +1,19 @@
 {% extends 'base.html.twig' %}
-
 {% block body %}
-   {% include 'profil/_carte.html.twig' %}
-    <p>{{ profil.description }}</p>
-    <p>Inscription le {{ profil.dateInscription|date('d/m/Y') }}</p>
-    <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
-    <a href="{{ path('profil_index') }}">Retour à la liste</a>
-
-  {% if moi and moi.id != profil.id %}
-    {% if match %}
-        <span class="badge">C'est un match !</span>
-    {% elseif envoye %}
-        <span class="badge">Vous lui avez envoyé un cœur</span>
-    {% elseif recu %}
-        <span class="badge">Ce profil vous a envoyé un cœur</span>
-    {% endif %}
-
-    {% if not envoye %}
-        {% include 'profil/_bouton_coeur.html.twig' %}
-    {% endif %}
-{% endif %}
-
+    <div class="fiche">
+        {% include 'profil/_carte.html.twig' with {fiche: true} %}
+        <section>
+            {% if moi and moi.id != profil.id %}
+                {% if match %}<p class="badge jaune">C'est un match !</p>
+                {% elseif envoye %}<p class="badge">Vous lui avez envoyé un cœur</p>
+                {% elseif recu %}<p class="badge">Ce profil vous a envoyé un cœur</p>{% endif %}
+            {% endif %}
+            <h2>À propos</h2>
+            <p>{{ profil.description }}</p>
+            <p>Inscription le {{ profil.dateInscription|date('d/m/Y') }}</p>
+            {% if moi and moi.id != profil.id and not envoye %}{% include 'profil/_bouton_coeur.html.twig' %}{% endif %}
+            <p><a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a></p>
+            <p><a href="{{ path('profil_index') }}">Retour à la liste</a></p>
+        </section>
+    </div>
 {% endblock %}
