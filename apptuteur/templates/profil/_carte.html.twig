@@ -1,6 +1,11 @@
 <article class="card">
-    <h2>{{ profil.pseudo }}</h2>
-    <p>{{ profil.age }} ans · {{ profil.ville }}</p>
-    <p>{{ profil.description|slice(0, 80) }}{{ profil.description|length > 80 ? '…' : '' }}</p>
-    <a href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
+    <div class="portrait" aria-hidden="true">{{ profil.pseudo|first|upper }}</div>
+    <div class="infos">
+        <h3>{{ profil.pseudo }}</h3>
+        <p><span class="badge">{{ profil.age }} ans</span> <span class="badge lavande">{{ profil.ville }}</span></p>
+        {% if not fiche|default(false) %}
+            <p>{{ profil.description|slice(0, 80) }}{% if profil.description|length > 80 %}…{% endif %}</p>
+            <a href="{{ path('profil_show', {id: profil.id}) }}">Voir le profil</a>
+        {% endif %}
+    </div>
 </article>

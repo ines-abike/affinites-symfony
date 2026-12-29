@@ -1,18 +1,14 @@
 {% extends 'base.html.twig' %}
-
 {% block body %}
-    <h1>Profils</h1>
-    <a href="{{ path('profil_nouveau') }}">Nouveau profil</a>
-
-    <form method="get" action="{{ path('profil_index') }}">
+    <h1>Qui vous fera sourire ?</h1>
+    <form class="filtres" method="get" action="{{ path('profil_index') }}">
         <label>Ville <input name="ville" value="{{ ville }}"></label>
         <label>Pseudo <input name="pseudo" value="{{ pseudo }}"></label>
         <button type="submit">Rechercher</button>
+        <a href="{{ path('profil_nouveau') }}">Créer un profil</a>
     </form>
-
-    {% for profil in profils %}
-        {% include 'profil/_carte.html.twig' %}
-    {% else %}
-        <p>Aucun profil</p>
-    {% endfor %}
+    <div class="grille">
+        {% for profil in profils %}{% include 'profil/_carte.html.twig' %}
+        {% else %}<p class="vide">Aucun profil ne correspond. Essayez une autre recherche.</p>{% endfor %}
+    </div>
 {% endblock %}
