@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Controller;
 use App\Repository\CoeurRepository;
 use App\Entity\Profil;
@@ -26,7 +25,7 @@ class ProfilController extends AbstractController
     }
 
     #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
-    public function show(int $id, Request $request, ProfilRepository $repo, CoeurRepository $coeurs): Response
+    public function show(Request $request, ProfilRepository $repo, ProfilRepository $profil, CoeurRepository $coeurs): Response
     {
         $moi = $this->profilCourant($request, $repo);
         $envoye = $moi && $coeurs->findOneBy(['emetteur' => $moi, 'destinataire' => $profil]);
@@ -54,6 +53,43 @@ class ProfilController extends AbstractController
         $profil = $repo->find($id) ?? throw $this->createNotFoundException('Profil introuvable');
 
         return $this->formulaire($profil, 'Modifier le profil', 'profil_modifier', ['id' => $id], 'profil_modifier_' . $id, $request, $repo, $em);
+    }
+
+
+    #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
+    public function decouvrir(Request $request, ProfilRepository $profils, ProfilRepository $repo, CoeurRepository $coeurs): Response
+    {
+        $moi = $this->profilCourant($request, $profils);
+        if (!$moi) {
+            return $this->redirectToRoute('demo_connexion');
+        }
+
+        $ville = trim($request->query->get('ville', ''));
+        $saisieMin = trim($request->query->get('ageMin', ''));
+        $saisieMax = trim($request->query->get('ageMax', ''));
+        $ageMin = ctype_digit($saisieMin) ? (int) $saisieMin : null;
+        $ageMax = ctype_digit($saisieMax) ? (int) $saisieMax : null;
+
+        $erreur = null;
+        $resultats = [];
+
+        if ($ageMin !== null && $ageMax !== null && $ageMin > $ageMax) {
+            $erreur = "L'âge minimum dépasse l'âge maximum.";
+        } else {
+            $exclus = [$moi->getId()];
+            foreach ($coeurs->findBy(['emetteur' => $moi]) as $coeur) {
+                $exclus[] = $coeur->getDestinataire()->getId();
+            }
+            $resultats = $repo->decouvrir($exclus, $ville, $ageMin, $ageMax);
+        }
+
+        return $this->render('profil/decouvrir.html.twig', [
+            'profils' => $resultats,
+            'erreur' => $erreur,
+            'ville' => $ville,
+            'ageMin' => $saisieMin,
+            'ageMax' => $saisieMax,
+        ]);
     }
 
     // Logique commune à la création et à la modification
@@ -121,5 +157,10 @@ class ProfilController extends AbstractController
 
         return ($profil && $profil->isActif()) ? $profil : null;
     }
+
+    //Ajoutez à ProfilController une méthode decouvrir(), route /decouvrir, nommée 
+//profil_decouvrir, en GET. Sans profil courant, redirigez vers demo_connexion
+
+
 }
 
