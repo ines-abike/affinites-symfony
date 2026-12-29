@@ -51,4 +51,3 @@ Les autres routes (calcul, bonjour, app_form_...) viennent des TP précédents.
 ## Ce qui ne marche pas / pas fait
 
 - Les liens Étudiants et Sujets du menu ne mènent nulle part.
-- Un point "." s'affiche en trop sous la carte sur la fiche d'un profil.
