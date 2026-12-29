@@ -57,9 +57,9 @@ class ProfilController extends AbstractController
 
 
     #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
-    public function decouvrir(Request $request, ProfilRepository $profils, ProfilRepository $repo, CoeurRepository $coeurs): Response
+    public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurs): Response
     {
-        $moi = $this->profilCourant($request, $profils);
+        $moi = $this->profilCourant($request, $repo);
         if (!$moi) {
             return $this->redirectToRoute('demo_connexion');
         }
@@ -157,10 +157,6 @@ class ProfilController extends AbstractController
 
         return ($profil && $profil->isActif()) ? $profil : null;
     }
-
-    //Ajoutez à ProfilController une méthode decouvrir(), route /decouvrir, nommée 
-//profil_decouvrir, en GET. Sans profil courant, redirigez vers demo_connexion
-
 
 }
 
