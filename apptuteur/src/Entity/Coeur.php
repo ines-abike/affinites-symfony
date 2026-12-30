@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\CoeurRepository;
 use Doctrine\ORM\Mapping as ORM;
 
+// Un cœur relie un émetteur à un destinataire ; la contrainte unique interdit les doublons
 #[ORM\Entity(repositoryClass: CoeurRepository::class)]
 #[ORM\UniqueConstraint(name: 'coeur_unique', columns: ['emetteur_id', 'destinataire_id'])]
 class Coeur
@@ -19,7 +20,7 @@ class Coeur
     private ?Profil $emetteur = null;
 
     #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Profil $destinataire = null;
 
     #[ORM\Column]

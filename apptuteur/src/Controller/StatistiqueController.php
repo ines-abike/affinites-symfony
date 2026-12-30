@@ -10,6 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class StatistiqueController extends AbstractController
 {
+    // Les comptages sont faits par la base, sans charger tous les objets
     #[Route('/statistiques', name: 'stats_index', methods: ['GET'])]
     public function index(ProfilRepository $profilRepo, CoeurRepository $coeurRepo): Response
     {
