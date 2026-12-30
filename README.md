@@ -1,6 +1,6 @@
 # Affinités - Projet Symfony
 
-Binôme : Inès et Hugo
+Binôme : Inès AGBOZO et Hugo LEGRAND
 
 ## Lancer le projet
 
@@ -48,6 +48,3 @@ Les autres routes (calcul, bonjour, app_form_...) viennent des TP précédents.
 - La page Découvrir n'affiche ni son propre profil ni les profils à qui on a déjà envoyé un cœur.
 - Les statistiques sont calculées avec le QueryBuilder dans ProfilRepository et CoeurRepository.
 
-## Ce qui ne marche pas / pas fait
-
-- Les liens Étudiants et Sujets du menu ne mènent nulle part. Par ailleurs, ces fonctionnalités concernent le TP4.
