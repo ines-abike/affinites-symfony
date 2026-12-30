@@ -16,7 +16,7 @@ Dans le conteneur :
     php bin/console doctrine:migrations:migrate
     php bin/console app:charger-profils
 
-Le site est sur http://localhost:8000 et phpMyAdmin sur http://localhost:8081.
+Le site est sur http://localhost:8000/profils (pas de route /) et phpMyAdmin sur http://localhost:8081.
 
 ## Routes du projet
 
