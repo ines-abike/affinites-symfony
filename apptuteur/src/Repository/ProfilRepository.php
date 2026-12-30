@@ -16,6 +16,7 @@ class ProfilRepository extends ServiceEntityRepository
         parent::__construct($registry, Profil::class);
     }
 
+    // Les filtres vides sont ignorés ; les paramètres liés protègent de l’injection SQL
     public function rechercher(string $ville, string $pseudo): array
     {
         $qb = $this->createQueryBuilder('p')
@@ -35,32 +36,32 @@ class ProfilRepository extends ServiceEntityRepository
 
 
     /** @return \App\Entity\Profil[] */
-public function decouvrir(array $exclus, string $ville, ?int $ageMin, ?int $ageMax): array
-{
-    $aujourdhui = new \DateTimeImmutable('today');
+    public function decouvrir(array $exclus, string $ville, ?int $ageMin, ?int $ageMax): array
+    {
+        $aujourdhui = new \DateTimeImmutable('today');
 
-    $qb = $this->createQueryBuilder('p')
-        ->andWhere('p.actif = :actif')
-        ->setParameter('actif', true)
-        ->andWhere('p.id NOT IN (:exclus)')
-        ->setParameter('exclus', $exclus)
-        ->orderBy('p.dateInscription', 'DESC');
+        $qb = $this->createQueryBuilder('p')
+            ->andWhere('p.actif = :actif')
+            ->setParameter('actif', true)
+            ->andWhere('p.id NOT IN (:exclus)')
+            ->setParameter('exclus', $exclus)
+            ->orderBy('p.dateInscription', 'DESC');
 
-    if ($ville !== '') {
-        $qb->andWhere('p.ville = :ville')->setParameter('ville', $ville);
-    }
-    if ($ageMin !== null) {
-        $qb->andWhere('p.dateNaissance <= :neAvant')
-            ->setParameter('neAvant', $aujourdhui->modify("-{$ageMin} years"), Types::DATE_IMMUTABLE);
-    }
-    if ($ageMax !== null) {
-        $limite = $ageMax + 1;
-        $qb->andWhere('p.dateNaissance > :neApres')
-            ->setParameter('neApres', $aujourdhui->modify("-{$limite} years"), Types::DATE_IMMUTABLE);
-    }
+        if ($ville !== '') {
+            $qb->andWhere('p.ville = :ville')->setParameter('ville', $ville);
+        }
+        if ($ageMin !== null) {
+            $qb->andWhere('p.dateNaissance <= :neAvant')
+                ->setParameter('neAvant', $aujourdhui->modify("-{$ageMin} years"), Types::DATE_IMMUTABLE);
+        }
+        if ($ageMax !== null) {
+            $limite = $ageMax + 1;
+            $qb->andWhere('p.dateNaissance > :neApres')
+                ->setParameter('neApres', $aujourdhui->modify("-{$limite} years"), Types::DATE_IMMUTABLE);
+        }
 
-    return $qb->getQuery()->getResult();
-}
+        return $qb->getQuery()->getResult();
+    }
 
     //    /**
     //     * @return Profil[] Returns an array of Profil objects
@@ -87,7 +88,10 @@ public function decouvrir(array $exclus, string $ville, ?int $ageMin, ?int $ageM
     //        ;
     //    }
 
-        public function compterParVille(): array
+    
+    // Nombre de profils actifs par ville, de la plus représentée à la moins représentée
+
+    public function compterParVille(): array
     {
         return $this->createQueryBuilder('p')
             ->select('p.ville AS ville, COUNT(p.id) AS nombre')

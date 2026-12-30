@@ -17,6 +17,7 @@ class CoeurRepository extends ServiceEntityRepository
         parent::__construct($registry, Coeur::class);
     }
 
+    // Match : mon cœur (c) et la réponse (r), avec émetteur et destinataire inversés
     /** @return Coeur[] */
     public function findMatchs(Profil $moi): array
     {
@@ -59,7 +60,9 @@ class CoeurRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-        public function lesPlusAimes(int $limite = 3): array
+
+    // Profils qui ont reçu le plus de cœurs (3 par défaut)
+    public function lesPlusAimes(int $limite = 3): array
     {
         return $this->createQueryBuilder('c')
             ->select('d.pseudo AS pseudo, COUNT(c.id) AS nombre')

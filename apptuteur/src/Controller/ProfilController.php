@@ -11,6 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class ProfilController extends AbstractController
 {
+    // Liste des profils actifs, filtrable par ville et pseudo (GET : la recherche reste dans l’URL)
     #[Route('/profils', name: 'profil_index', methods: ['GET'])]
     public function index(Request $request, ProfilRepository $repo): Response
     {
@@ -24,6 +25,9 @@ class ProfilController extends AbstractController
         ]);
     }
 
+
+    // Fiche d’un profil, avec l’état de la relation avec le profil courant
+    // Le match n’est pas stocké : il existe quand les deux cœurs existent
     #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
     public function show(int $id, Request $request, ProfilRepository $repo, CoeurRepository $coeurs): Response
     {
@@ -42,12 +46,14 @@ class ProfilController extends AbstractController
     }
 
 
+    // Création d’un profil
     #[Route('/profils/nouveau', name: 'profil_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
     {
         return $this->formulaire(new Profil(), 'Nouveau profil', 'profil_nouveau', [], 'profil_nouveau', $request, $repo, $em);
     }
 
+    // Modification : le jeton CSRF est propre à chaque profil
     #[Route('/profils/{id<\d+>}/modifier', name: 'profil_modifier', methods: ['GET', 'POST'])]
     public function modifier(int $id, Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
     {
@@ -57,6 +63,7 @@ class ProfilController extends AbstractController
     }
 
 
+    // Profils actifs à qui je n’ai pas encore envoyé de cœur
     #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
     public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurs): Response
     {
@@ -94,6 +101,8 @@ class ProfilController extends AbstractController
     }
 
     // Logique commune à la création et à la modification
+    // Validation côté serveur : les attributs HTML peuvent être contournés
+    // Après succès, on redirige pour qu’un rechargement ne renvoie pas le formulaire
     private function formulaire(Profil $profil, string $titre, string $action, array $parametres, string $token_id, Request $request, ProfilRepository $repo, EntityManagerInterface $em): Response
     {
         $erreurs = [];
@@ -151,6 +160,8 @@ class ProfilController extends AbstractController
         return $this->render('profil/formulaire.html.twig', compact('titre', 'action', 'parametres', 'token_id', 'valeurs', 'erreurs'));
     }
 
+
+    // On relit le profil en base pour écarter un profil supprimé ou désactivé
     private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
     {
         $id = $request->getSession()->get('profil_id');
